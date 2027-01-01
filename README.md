@@ -15,33 +15,41 @@ mechanism reveals about the input distribution into a lower bound on the minimax
 distributions of the input $X$, let $V$ be the random index of the distribution, and let $Z$ be the output of an
 $\varepsilon$-LDP mechanism with input $X$. Let
 
-$$S=\sup_{\gamma:\,\mathcal X\to[0,1]}\operatorname{Var}\bigl(\mathbb E[\gamma(X)\mid V]\bigr).$$
+```math
+S=\sup_{\gamma:\,\mathcal X\to[0,1]}\mathrm{Var}\bigl(\mathbb E[\gamma(X)\mid V]\bigr).
+```
 
 For uniformly distributed $V$, Duchi, Jordan, and Wainwright proved that $I(V;Z)\le 4(e^\varepsilon-1)^2S$. For
 large $\varepsilon$, this factor is of order $e^{2\varepsilon}$.
 
 **A bound of order $e^\varepsilon$.** For every $\varepsilon>0$, every finite family, and every distribution of $V$,
 
-$$I(V;Z)\le e\,\bigl(e^{\varepsilon/2}-1\bigr)^2\,S .$$
+```math
+I(V;Z)\le e\,\bigl(e^{\varepsilon/2}-1\bigr)^2\,S .
+```
 
 The smallest factor $C(\varepsilon)$ that is valid in all these cases satisfies $C(\varepsilon)/e^{\varepsilon+1}\to1$
 as $\varepsilon\to\infty$, so the constant $e$ cannot be improved. A second explicit factor is at most
-$\frac43\,C(\varepsilon)$ for every $\varepsilon>0$.
+$\frac43 C(\varepsilon)$ for every $\varepsilon>0$.
 
 **A sharp moment inequality.** The constant $e$ comes from the inequality
 
-$$\mathbb E|W|\le\sqrt{2/e}\,\bigl(\mathbb E W^2\bigr)^{1/2}$$
+```math
+\mathbb E|W|\le\sqrt{2/e}\,\bigl(\mathbb E W^2\bigr)^{1/2}
+```
 
 for centered infinitely divisible random variables $W$ with finite variance. Equality holds if and only if $W$ has
-the distribution of $c\,(\Pi-\frac12)$, where $\Pi$ is a Poisson random variable with mean $\frac12$.
+the distribution of $c(\Pi-\frac12)$, where $\Pi$ is a Poisson random variable with mean $\frac12$.
 
 **Two distributions.** For every $f$-divergence, the paper gives in closed form the supremum of
 $D_f(P\mathsf K\Vert Q\mathsf K)$ over all $\varepsilon$-LDP mechanisms $\mathsf K$ and all pairs with
 $\mathrm{TV}(P,Q)=t$. It is attained by randomized response on two or three symbols. In particular,
 
-$$\chi^2(P\mathsf K\Vert Q\mathsf K)\le\kappa_\varepsilon\,\mathrm{TV}^2(P,Q),\qquad
+```math
+\chi^2(P\mathsf K\Vert Q\mathsf K)\le\kappa_\varepsilon\,\mathrm{TV}^2(P,Q),\qquad
 D_{\mathrm{KL}}(P\mathsf K\Vert Q\mathsf K)\le\tfrac12\,\kappa_\varepsilon\,\mathrm{TV}^2(P,Q),\qquad
-\kappa_\varepsilon=(e^\varepsilon-1)^2\max\Bigl\lbrace e^{-\varepsilon},\ \frac{2}{e^\varepsilon+2}\Bigr\rbrace,$$
+\kappa_\varepsilon=(e^\varepsilon-1)^2\max\Bigl\lbrace e^{-\varepsilon},\ \frac{2}{e^\varepsilon+2}\Bigr\rbrace,
+```
 
 and neither constant can be replaced by a smaller one.
 
@@ -51,15 +59,15 @@ explicit threshold.
 
 <p align="center"><img src="figures/factors.png" width="720"></p>
 
-*Factors $c$ in bounds of the form $D_{\mathrm{KL}}(P\mathsf K\Vert Q\mathsf K)\le c\,\mathrm{TV}^2(P,Q)$ (left) and
-$I(V;Z)\le c\,S$ (right), divided by $\frac12(e^\varepsilon-1)^2$. Gray: earlier bounds. Blue: this paper. The
-smallest factor in the bound on the right lies in the shaded band.*
+Factors $c$ in bounds of the form $D_{\mathrm{KL}}(P\mathsf K\Vert Q\mathsf K)\le c \mathrm{TV}^2(P,Q)$ (left) and
+$I(V;Z)\le c S$ (right), divided by $\frac12(e^\varepsilon-1)^2$. Gray: earlier bounds. Blue: this paper. The
+smallest factor in the bound on the right lies in the shaded band.
 
 <p align="center"><img src="figures/mechanisms.png" width="720"></p>
 
-*The three mechanisms that attain the supremum for two distributions: randomized response on the partitions
+The three mechanisms that attain the supremum for two distributions: randomized response on the partitions
 $\lbrace1\rbrace|\lbrace2,3\rbrace$, $\lbrace2\rbrace|\lbrace1,3\rbrace$, and
-$\lbrace1\rbrace|\lbrace2\rbrace|\lbrace3\rbrace$ of three input symbols.*
+$\lbrace1\rbrace|\lbrace2\rbrace|\lbrace3\rbrace$ of three input symbols.
 
 ## Programs
 
