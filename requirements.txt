@@ -1,0 +1,4 @@
+# versions used for the results in the paper (Python 3.13); theorem4/ needs none of these
+numpy==2.5.3
+scipy==1.18.1
+matplotlib==3.11.2

@@ -1,0 +1,34 @@
+test,value,result
+"[exact] vartheta(2m) <= 2e(1-1/(2m)), 2 <= m <= 400",all,pass
+"[exact] continuity of vartheta at T = 2n+2, n <= 200",all,pass
+"[exact] m = 2 attains the maximum for a <= 13: m = 3,...,6",all,pass
+[exact] the same for m >= 7 with vartheta < 2e,all,pass
+[exact] exp(4/15) < 4/3,1.3056051720649522,pass
+[exact] exp(10/27) * 65/72 < 4/3,1.3074667955347394,pass
+[exact] 3.6^2 < 13,12.96,pass
+"largest (Theorem 2)/(lower bound (30)) for eps in 0.01,...,15.99",1.3333333333 at eps = 0.93,pass
+Theorem 2 <= closed form e(exp(eps/2)-1)^2 on the same grid,all,pass
+vartheta_eps < 2e/(a-1+2e) on the same grid,all,pass
+second-order coefficients at eps = 20 (limits 2 and sqrt 6),"1.99996, 2.44943",pass
+chi^2: grid supremum over T <= 60 divided by the closed form,1.000000000000,pass
+Lemma 1: linear programs over fractional partitions of total weight T,7790,pass
+Lemma 1: largest sum/(vartheta(T) S),"{1.5: 0.9728, 2: 1.0, 3: 0.9728, 4: 0.7282, 5: 0.6922, 6: 0.6362, 8: 0.5534}",pass
+Theorem 2 and Remark on operator-convex f: optimal mechanisms computed,4080,pass
+largest information divided by the bound,"{'KL': np.float64(0.8897), 'chi2': np.float64(0.9514), 'reverse': np.float64(0.8897), 'Hellinger': np.float64(0.8897)}",pass
+[exact] Theorem 2(b): second value larger iff a^2 - a < N; N = 2 gives kappa/(a-1)^2; N = 3 gives the first two values of (30); at a = 1 the first expression in (22) is below 1 iff N >= 4,"N <= 11, 183 values of a",pass
+"Theorem 2(b): both mechanisms on N diluted unit masses, t = 1e-5: relative deviation from (a-1)^2 c S, divided by (a-1) t",0.5,pass
+"Theorem 2(b), N = 3, eps <= 2: optimal mechanism (linear program) against the larger value of c, relative deviation at dilution 1e-4",0.00028,pass
+"Remark 2: (lower - (1 - 2 eps/3))/eps^2 and (upper - (1 - eps/4))/eps^2 at eps = 0.01, 0.003, 0.001","[(0.221, 0.062), (0.222, 0.062), (0.222, 0.062)]",pass
+"[exact] F(1_A) = g/(N-g) P(A^c)^2 and P(A^c) = C(N-g,j)/C(N,j)","77 triples (N,j,g)",pass
+"[exact] Example 1, d = 2: 2 ss <= n c for all 16 sets, with equality for some",all,pass
+"[exact] Example 1, d = 3: 2 ss <= n c for all 256 sets, with equality for some",all,pass
+"[exact] Example 1, d = 4: 2 ss <= n c for all 65536 sets, with equality for some",all,pass
+Theorem 5: largest relative deviation from the limit at dilution 1e-5,0.0039,pass
+"Theorem 5: second value in (33) against the mechanism (56), largest relative excess at dilution 1e-5",0.00022 on 400 instances,pass
+"Proposition 1, d = 2: I(V;X) = t log 2 and I(V;X) <= h^2","0.207944, 0.082283",pass
+"Proposition 1, d = 3: I(V;X) = t log 2 and I(V;X) <= h^2","0.207944, 0.082283",pass
+"Proposition 1, d = 4: I(V;X) = t log 2 and I(V;X) <= h^2","0.207944, 0.082283",pass
+"Proposition 1, d = 5: I(V;X) = t log 2 and I(V;X) <= h^2","0.207944, 0.082283",pass
+"[exact] Remark 6: S, output probability, likelihood ratio, and I_f >= (a-1)^4/(8(a+1)) S for f = (w-1)^2 + (w-1)^4",56 values of a,pass
+"[exact] Section VIII: posterior mass w of {e_1, -e_1} and F = w t^2/4 for the test {x_1 = b}",4 settings,pass
+"Proposition 1, q <= 2: eps' >= log(3/2), t <= 1 - 1/e, ta <= a/nbar, I(V;Z) <= 2 t eps'/d, n I = log(2d)/4, constant 1/16","4461 triples (d, a, nbar)",pass
