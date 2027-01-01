@@ -1,7 +1,7 @@
 """Rerun of single settings of heavy_tail_simulation.py with more repetitions and an independent seed.
 
 The mechanism, the family and the exact simulation by multinomial counts are those of heavy_tail_simulation.py; only the number of
-repetitions, the seed and the batching differ. For each setting the program writes one row of heavy_tail_rerun.csv:
+repetitions, the seed and the batching differ. For each setting the program writes one row of the output file:
 mean error, its standard error, the rate Lambda^(-(q-1)/(2q)), their ratio and the standard error of the ratio.
 With --keep FILE the errors of all repetitions are saved as a numpy array (one column per setting).
 
@@ -58,7 +58,7 @@ if __name__ == '__main__':
     p.add_argument('--reps', type=int, default=200000)
     p.add_argument('--seed', type=int, default=20270101)
     p.add_argument('--settings', nargs='+', default=['3,64,8'], help='q,d,eps')
-    p.add_argument('--out', default='heavy_tail_rerun.csv')
+    p.add_argument('--out', default='heavy_tail_rerun_new.csv')   # heavy_tail_rerun.csv contains the archived results
     p.add_argument('--keep', default=None)
     A = p.parse_args()
     rng = np.random.default_rng(A.seed)

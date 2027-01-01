@@ -2,7 +2,7 @@
 
 1. Ghazi, Nasser, Calmon, Issa, Cor. 3.2(1): for two distributions on k symbols and every f-divergence, randomized response on
    a partition into blocks that are contiguous in the order of the likelihood ratio is optimal among eps-LDP mechanisms.
-2. Ravi, Thm. 10 with Prop. 6(c), as used for (54): the largest I(V;Z) over eps-LDP mechanisms is at most 2/(1 - e^-2) times
+2. Ravi, Thm. 10 with Prop. 6(c), as used in Section V-C: the largest I(V;Z) over eps-LDP mechanisms is at most 2/(1 - e^-2) times
    the largest value over randomized response on partitions.
 3. Ravi, Lem. 9, in the form I(V;Z) <= e^eps (e^eps - 1 - eps) S.
 

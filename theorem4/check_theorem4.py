@@ -1,9 +1,10 @@
 """Check of the numerical statements in the proof of Theorem 4.
 
-Part 1 uses exact rational arithmetic (fractions.Fraction) and verifies every numerical
-inequality of the proof as printed. Part 2 uses floating-point arithmetic and tests the
-moment identities (Lemma 3, without the maximizer conditions) and the bound (89) on
-randomly chosen infinitely divisible laws. The proof does not depend on this program.
+Part 1 uses exact rational arithmetic (fractions.Fraction) and checks the numerical
+inequalities of the proof as printed (29 checks). The formulas are entered by hand.
+Part 2 uses floating-point arithmetic (2 checks) and tests the moment identities (Lemma 3,
+without the maximizer conditions) and the bound (89) on random infinitely divisible laws. The program checks arithmetic, not the
+probabilistic arguments, and the proof does not depend on it.
 
 Python 3.9 or newer, standard library only. Usage: python check_theorem4.py
 """
@@ -210,7 +211,7 @@ for _ in range(400):
     e1 = eta - e2
     bound = m0 + e1 * (-0.0995 + 0.66 * r) + e2 * (-0.0899 - 0.128 * r) + eta ** 2 * (0.528 + 5.15 * r)
     gap = min(gap, bound - m)
-check("bound (89) on random laws, smallest slack %.4f" % gap, gap > 0)
+check("bound (89) on random laws, smallest slack %.1e" % gap, gap > 0)
 
 print()
 if all(CHECKS):

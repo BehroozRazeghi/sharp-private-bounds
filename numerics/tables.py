@@ -26,7 +26,7 @@ ROWS = (('Duchi-Jordan-Wainwright, two distributions (1)', lambda a, e: min(4, a
         ('Theorem 1, smallest constant', lambda a, e: (a - 1)**2 / 2 * max(1 / a, 2 / (a + 2))),
         ('Duchi-Jordan-Wainwright, family (3)', lambda a, e: 4 * (a - 1)**2),
         ('Ravi, Lem. 9', lambda a, e: a * (a - 1 - e)),
-        ('implied by Ravi, Thm. 10', lambda a, e: 4 / (1 - math.exp(-2)) * (a - 1)**2 / (a + 3)),
+        ('(54), from Ravi, Lem. 10', lambda a, e: 4 * (a - 1)**2 / (a + 7)),
         ('total mass only', lambda a, e: (a - 1)**2 / 2),
         ('closed form (4)', lambda a, e: math.e * (math.sqrt(a) - 1)**2),
         ('Theorem 2', lambda a, e: (a - 1)**2 / 2 * theta(a)),

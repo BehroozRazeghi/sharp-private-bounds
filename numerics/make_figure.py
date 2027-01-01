@@ -42,7 +42,7 @@ def draw():
     with np.errstate(divide='ignore', invalid='ignore'):
         ravi = np.where(e > 0, 2 * a * (np.expm1(e) - e) / np.expm1(e)**2, 1.)
     q.plot(e, ravi, color=GRAY, lw=1.1, ls=(0, (1, 1.2)))
-    q.plot(e, 8 / ((1 - math.exp(-2)) * (a + 3)), color=GRAY, lw=1, ls=(0, (4, 1.2, 1, 1.2)))      # implied by Ravi, Thm. 10
+    q.plot(e, 8 / (a + 7), color=GRAY, lw=1, ls=(0, (4, 1.2, 1, 1.2)))      # (54), from Ravi, Lem. 10
     band = q.fill_between(e, lo, up, color=BLUE, alpha=.25, lw=0)
     upper, = q.plot(e, up, color=BLUE, lw=1.6)
     lower_, = q.plot(e, lo, color=BLUE, lw=.8)
@@ -54,7 +54,7 @@ def draw():
     p.text(3.1, .9, 'Asoodeh–Zhang', color='#555555', ha='left', va='center', fontsize=7)
     q.text(5.9, 5.3, 'Duchi et al.', color='#555555', ha='right', va='center', fontsize=7)
     q.text(5.9, 1.3, 'Ravi, Lem. 9', color='#555555', ha='right', va='center', fontsize=7)
-    q.text(5.9, .33, 'from Ravi,\nThm. 10', color='#555555', ha='right', va='center', fontsize=7, linespacing=.95)
+    q.text(5.9, .2, 'from Ravi,\nLem. 10', color='#555555', ha='right', va='center', fontsize=7, linespacing=.95)
     L = matplotlib.lines.Line2D; o = dict(loc='lower left', frameon=False, fontsize=7, handlelength=1.8, borderaxespad=.3, labelspacing=.35, title_fontsize=7, alignment='left')
     p.legend([L([], [], color=BLUE, lw=1.6)], ['smallest $c$ (Theorem 1)'], **o)
     q.legend([upper, lower_, band], ['upper bound (Theorem 2)', 'lower bound', 'range of the smallest $c$'], **o)

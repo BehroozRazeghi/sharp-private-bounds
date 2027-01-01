@@ -2,6 +2,7 @@
 
 1. Three symbols, P = (t,0,1-t), Q = (0,t,1-t): the linear program over all staircase channels must give exactly the formula.
 2. Random pairs on 2 to 7 symbols: the optimum of the linear program must not exceed the formula.
+The program stops with an error if one of the two conditions is violated by more than 1e-6 (relative).
 Needs numpy and scipy. Writes theorem1_check.csv.   python theorem1_check.py
 """
 import csv, itertools, math
@@ -47,5 +48,6 @@ for name, mu in F.items():
         if v > 0:
             random = max(random, program(mu, a, p, q, v)); n += 1
     rows.append((name, exact, random, n))
+    assert exact <= 1e-6 and random <= 1 + 1e-6, name
     print(f'{name:17s} worst pair: largest relative difference {exact:.1e};  {n} random pairs: largest optimum / formula {random:.4f}')
 csv.writer(open('theorem1_check.csv', 'w', newline='')).writerows([('divergence', 'max relative difference at the worst pair', 'max optimum/formula over random pairs', 'random pairs')] + rows)

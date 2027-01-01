@@ -9,11 +9,13 @@ test,value,result
 "largest (Theorem 2)/(lower bound (30)) for eps in 0.01,...,15.99",1.3333333333 at eps = 0.93,pass
 Theorem 2 <= closed form e(exp(eps/2)-1)^2 on the same grid,all,pass
 vartheta_eps < 2e/(a-1+2e) on the same grid,all,pass
-second-order coefficients at eps = 20 (limits 2 and sqrt 6),"1.99996, 2.44943",pass
+"Section V-C: ratio of the factor in (54) to the factor of Theorem 2 lies in [1, 27/16] on the same grid",1.001255 to 1.687500,pass
+second-order coefficients at eps = 20 (limits 2 and sqrt 6),"1.99996, 2.44943",value
 chi^2: grid supremum over T <= 60 divided by the closed form,1.000000000000,pass
-Lemma 1: linear programs over fractional partitions of total weight T,7790,pass
+Lemma 1: linear programs over fractional partitions of total weight T,7790,value
+Remark 5: largest sum/(4 (2 - 1/T) S),0.4378,pass
 Lemma 1: largest sum/(vartheta(T) S),"{1.5: 0.9728, 2: 1.0, 3: 0.9728, 4: 0.7282, 5: 0.6922, 6: 0.6362, 8: 0.5534}",pass
-Theorem 2 and Remark on operator-convex f: optimal mechanisms computed,4080,pass
+Theorem 2 and Remark 4 on operator convex f: optimal mechanisms computed,4080,value
 largest information divided by the bound,"{'KL': np.float64(0.8897), 'chi2': np.float64(0.9514), 'reverse': np.float64(0.8897), 'Hellinger': np.float64(0.8897)}",pass
 [exact] Theorem 2(b): second value larger iff a^2 - a < N; N = 2 gives kappa/(a-1)^2; N = 3 gives the first two values of (30); at a = 1 the first expression in (22) is below 1 iff N >= 4,"N <= 11, 183 values of a",pass
 "Theorem 2(b): both mechanisms on N diluted unit masses, t = 1e-5: relative deviation from (a-1)^2 c S, divided by (a-1) t",0.5,pass

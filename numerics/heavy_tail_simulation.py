@@ -3,12 +3,15 @@
 n = 10^9 users, d in {8, 64}, q in {2, 3}, eps in {1/4, 1/2, 1, 2, 3, 4, 6, 8}; t as in the proof of the lower bound; B = max(1, Lambda^(1/(2q))).
 Grid: {-B, 0, B} if a-1 <= B, otherwise 0 and +-B/2^i for 0 <= i <= ceil(log2 B).
 The messages of the users of one coordinate are counts of the grid values, so one multinomial draw per coordinate is an exact simulation.
-20000 repetitions per setting, seed 20261230. Needs numpy. Writes heavy_tail_simulation.csv.   python heavy_tail_simulation.py
+20000 repetitions per setting, seed 20261230. Needs numpy.
+The results in the paper are in heavy_tail_simulation.csv. A new run writes heavy_tail_simulation_new.csv, or the file given as the
+argument, and does not replace them.   python heavy_tail_simulation.py [output file]
 """
-import csv, math
+import csv, math, sys
 import numpy as np
 
 REPS, n = 20000, 10**9
+OUT = sys.argv[1] if len(sys.argv) > 1 else 'heavy_tail_simulation_new.csv'
 rng = np.random.default_rng(20261230)
 
 def grid(a, B):
@@ -42,9 +45,9 @@ def main():
                 e0 = np.abs(estimate(t, 0., REPS) - mean)
                 e1 = np.concatenate([np.abs(estimate(t / 2, t / 2, (REPS // 10, d - 1))).max(1) for _ in range(10)])
                 err = np.maximum(e0, e1); rate = L**(-(q - 1) / (2 * q))
-                rows.append((q, d, eps, L, L / max(1, a - 1)**max(2, q), t, B, k, err.mean(), err.std() / math.sqrt(REPS), mean / 4, rate, err.mean() / rate))
+                rows.append((q, d, eps, L, L / max(1, a - 1)**max(2, q), t, B, k, err.mean(), err.std(ddof=1) / math.sqrt(REPS), mean / 4, rate, err.mean() / rate))
     h = ('q', 'd', 'eps', 'Lambda', 'Lambda/max(1,a-1)^max(2,q) (condition: >= 1)', 't', 'B', 'size of the grid', 'mean error', 'standard error', 'lower bound of Theorem 3', 'Lambda^(-(q-1)/(2q))', 'mean error / rate')
-    csv.writer(open('heavy_tail_simulation.csv', 'w', newline='')).writerows([h] + rows)
+    csv.writer(open(OUT, 'w', newline='')).writerows([h] + rows)
     R = np.array(rows); ok = R[:, 4] >= 1
     print('mean error / rate where the condition holds: from', R[ok, -1].min().round(3), 'to', R[ok, -1].max().round(3), '; largest standard error of this ratio', (R[:, 9] / R[:, 11]).max().round(4))
     print('condition on Lambda fails for (q, d, eps):', [(int(r[0]), int(r[1]), r[2]) for r in rows if r[4] < 1])

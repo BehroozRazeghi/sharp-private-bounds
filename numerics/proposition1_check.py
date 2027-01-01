@@ -34,6 +34,7 @@ for d in (2, 3, 4):
         for gamma in (.05, .5, 1.):
             rb = max(rb, best(d, a, 1., gamma, 0) / (2 * gamma**2 * eps / d))
 print('largest chi-square information / bound: family (a) %.4f, family (b) %.4f (both must be <= 1)' % (ra, rb))
+assert max(ra, rb) <= 1 + 1e-6
 
 w = -1
 for B in np.logspace(-6, 8, 600):
@@ -41,6 +42,7 @@ for B in np.logspace(-6, 8, 600):
     for p in (1e-6, .1, .3, .5, 1 - 1 / math.e):
         w = max(w, (x * np.log(B / x) / ((1 - p + x) * np.log1p(B))).max())
 print('largest ratio of the two sides of x log(B/x) <= (1-p+x) log(1+B): %.6f' % w)
+assert w <= 1 + 1e-9
 rng = np.random.default_rng(1); w = 0
 for d in range(1, 11):
     U = np.array(list(itertools.product([-1, 1], repeat=d)), float)
@@ -49,3 +51,4 @@ for d in range(1, 11):
         v = f.mean()
         if 0 < v < 1: w = max(w, ((f @ U / len(U))**2).sum() / (2 * v * v * math.log(1 / v)))
 print('largest ratio of the two sides of the level-one inequality: %.4f' % w)
+assert w <= 1 + 1e-9

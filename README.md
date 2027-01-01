@@ -65,17 +65,19 @@ smallest factor in the bound on the right lies in the shaded band.
 
 <p align="center"><img src="figures/mechanisms.png" width="720"></p>
 
-The three mechanisms that attain the supremum for two distributions: randomized response on the partitions
-$\lbrace1\rbrace|\lbrace2,3\rbrace$, $\lbrace2\rbrace|\lbrace1,3\rbrace$, and
-$\lbrace1\rbrace|\lbrace2\rbrace|\lbrace3\rbrace$ of three input symbols.
+Randomized response on the partitions (a) $\lbrace1\rbrace|\lbrace2,3\rbrace$, (b) $\lbrace1,3\rbrace|\lbrace2\rbrace$,
+and (c) $\lbrace1\rbrace|\lbrace3\rbrace|\lbrace2\rbrace$ of a ternary input alphabet, with $a=e^\varepsilon$. For every
+$f$-divergence, one of these three mechanisms attains the supremum for two distributions with
+$\mathrm{TV}(P,Q)=t$.
 
 ## Programs
 
 Equation, theorem, and figure numbers refer to the arXiv version.
 
-`theorem4/check_theorem4.py` needs only the Python standard library. It verifies every numerical inequality in the
-proof of the moment inequality (Theorem 4) as printed, with fractions and rational bounds on $e$, and then tests the
-moment identities of the proof on random infinitely divisible distributions.
+`theorem4/check_theorem4.py` needs only the Python standard library. It checks the numerical inequalities in the
+proof of the moment inequality (Theorem 4) as printed, with fractions and rational bounds on $e$ (29 checks), and then
+tests the moment identities and the final bound of the proof in floating-point arithmetic on random infinitely divisible
+distributions (2 checks). The formulas are entered by hand; the probabilistic arguments of the proof are not checked.
 
 The programs in `numerics/` need numpy, scipy, and matplotlib.
 
@@ -111,11 +113,13 @@ The programs in `numerics/` need numpy, scipy, and matplotlib.
     python make_schematics.py
 
 All programs together take about two minutes. `check_theorem4.py` ends with `ALL 31 CHECKS PASSED`,
-`joint_bounds_check.py` with `ALL 33 TESTS PASSED`, and `cited_results_check.py` with `NO COUNTEREXAMPLE FOUND`; each
-of them exits with code 1 if a check fails. The simulation writes `heavy_tail_simulation.csv`, which `tables.py` reads.
+`joint_bounds_check.py` with `ALL 32 TESTS PASSED`, and `cited_results_check.py` with `NO COUNTEREXAMPLE FOUND`; each
+of them exits with code 1 if a check fails. The results of the simulation in the paper are in `heavy_tail_simulation.csv`, which
+`tables.py` reads. A new run writes `heavy_tail_simulation_new.csv` and does not replace them.
 
 The random streams of numpy depend on its version. Table II was generated with the versions in `requirements.txt`;
-with another version of numpy, entries can differ by a fraction of their standard error.
+with another version of numpy, entries can differ by a fraction of their standard error. Standard errors use the sample
+standard deviation.
 
 ## Citation
 

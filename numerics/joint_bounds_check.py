@@ -21,6 +21,11 @@ def rec(name, value, ok):
         bad.append(name)
 
 
+def note(name, value):                         # a printed value without a pass/fail criterion; not counted as a test
+    out.append((name, value, 'value'))
+    print('      ' + name + ': ' + str(value), flush=True)
+
+
 def node(m):                                   # vartheta(2m), exact
     return 2 * Fr(m, m - 1)**(m - 1)
 
@@ -79,10 +84,11 @@ rec('largest (Theorem 2)/(lower bound (30)) for eps in 0.01,...,15.99', '%.10f a
 rec('Theorem 2 <= closed form e(exp(eps/2)-1)^2 on the same grid', 'all',
     all((math.exp(e) - 1)**2 / 2 * fac(math.exp(e)) <= math.e * math.expm1(e / 2)**2 * (1 + 1e-12) for e in grid))
 rec('vartheta_eps < 2e/(a-1+2e) on the same grid', 'all', all(fac(math.exp(e)) < 2 * math.e / (math.exp(e) - 1 + 2 * math.e) for e in grid))
+r = [8 / ((math.exp(e) + 7) * fac(math.exp(e))) for e in grid]
+rec('Section V-C: ratio of the factor in (54) to the factor of Theorem 2 lies in [1, 27/16] on the same grid', '%.6f to %.6f' % (min(r), max(r)), min(r) >= 1 and max(r) <= 27 / 16 + 1e-12)
 a = math.exp(20.)
-rec('second-order coefficients at eps = 20 (limits 2 and sqrt 6)',
-    '%.5f, %.5f' % ((1 - (1 - 1 / a)**2 * a * fac(a) / (2 * math.e)) * a**.5, (1 - (1 - 1 / a)**2 * a * max(low(a, x) for x in np.geomspace(1e-6, 1e-3, 4001)) / (2 * math.e)) * a**.5),
-    True)
+note('second-order coefficients at eps = 20 (limits 2 and sqrt 6)',
+    '%.5f, %.5f' % ((1 - (1 - 1 / a)**2 * a * fac(a) / (2 * math.e)) * a**.5, (1 - (1 - 1 / a)**2 * a * max(low(a, x) for x in np.geomspace(1e-6, 1e-3, 4001)) / (2 * math.e)) * a**.5))
 
 # chi^2: supremum over T of the two-constraint program against the closed form
 worst = 0
@@ -93,7 +99,7 @@ for e in np.arange(.02, 12, .05):
 rec('chi^2: grid supremum over T <= 60 divided by the closed form', '%.12f' % worst, worst <= 1 + 1e-9)
 
 # ---------------------------------------------------------------- Lemma 1 on random families
-cnt, w = 0, {}
+cnt, w, first = 0, {}, 0
 for trial in range(1500):
     nx, N = int(rng.integers(3, 9)), int(rng.integers(2, 8))
     P = rng.dirichlet(np.ones(nx) * rng.choice([.1, .3, 1]), size=N); pi = rng.dirichlet(np.ones(N) * rng.choice([.5, 3])); D = P - pi @ P
@@ -103,8 +109,9 @@ for trial in range(1500):
     for T in (1.5, 2, 3, 4, 5, 6, 8):
         q = linprog(-F[1:] / S, A_eq=np.vstack([sub[1:].T, np.ones(2**nx - 1)]), b_eq=np.r_[np.ones(nx), T], bounds=(0, None), method='highs')
         if q.status == 0:
-            cnt += 1; w[T] = max(w.get(T, 0), -q.fun / vartheta(T))
-rec('Lemma 1: linear programs over fractional partitions of total weight T', cnt, True)
+            cnt += 1; w[T] = max(w.get(T, 0), -q.fun / vartheta(T)); first = max(first, -q.fun / (4 * (2 - 1 / T)))
+note('Lemma 1: linear programs over fractional partitions of total weight T', cnt)
+rec('Remark 5: largest sum/(4 (2 - 1/T) S)', round(first, 4), first <= 1 + 1e-7)
 rec('Lemma 1: largest sum/(vartheta(T) S)', {k: round(v, 4) for k, v in w.items()}, max(w.values()) <= 1 + 1e-7)
 
 
@@ -145,7 +152,7 @@ for P, pi in fams:
             v = largest(P, pi, a, f) / bd
             if v == v:
                 mx[key] = max(mx[key], v)
-rec('Theorem 2 and Remark on operator-convex f: optimal mechanisms computed', 4 * runs, True)
+note('Theorem 2 and Remark 4 on operator convex f: optimal mechanisms computed', 4 * runs)
 rec('largest information divided by the bound', {k: round(v, 4) for k, v in mx.items()}, max(mx.values()) <= 1 + 1e-6)
 
 # ---------------------------------------------------------------- Theorem 2(b): the two values of c for N diluted unit masses
@@ -280,5 +287,5 @@ for d in (8, 64, 1000):
 rec('Proposition 1, q <= 2: eps\' >= log(3/2), t <= 1 - 1/e, ta <= a/nbar, I(V;Z) <= 2 t eps\'/d, n I = log(2d)/4, constant 1/16', '%d triples (d, a, nbar)' % cnt, ok)
 
 csv.writer(open(os.path.join(HERE, 'joint_bounds_check.csv'), 'w', newline='')).writerows([('test', 'value', 'result')] + out)
-print('ALL %d TESTS PASSED' % len(out) if not bad else 'FAILED: ' + '; '.join(bad))
+print('ALL %d TESTS PASSED' % sum(r != 'value' for _, _, r in out) if not bad else 'FAILED: ' + '; '.join(bad))
 sys.exit(1 if bad else 0)
